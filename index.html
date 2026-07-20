@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TechMart Electronics - AI Support Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --brand: #2563eb;
+    --bg: #f3f4f6;
+    --bubble-user: #2563eb;
+    --bubble-ai: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 480px;
+    height: 90vh;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: var(--brand);
+    color: white;
+    padding: 16px 20px;
+  }
+  header h1 { font-size: 16px; margin: 0; }
+  header p { font-size: 12px; margin: 4px 0 0; opacity: 0.85; }
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; white-space: pre-wrap; }
+  .user { align-self: flex-end; background: var(--bubble-user); color: white; border-bottom-right-radius: 4px; }
+  .ai { align-self: flex-start; background: var(--bubble-ai); border: 1px solid #e5e7eb; border-bottom-left-radius: 4px; }
+  .meta { font-size: 11px; color: #6b7280; margin-top: 4px; }
+  form { display: flex; padding: 12px; gap: 8px; border-top: 1px solid #e5e7eb; }
+  input[type=text] { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #d1d5db; font-size: 14px; outline: none; }
+  input[type=text]:focus { border-color: var(--brand); }
+  button { background: var(--brand); color: white; border: none; padding: 0 18px; border-radius: 20px; cursor: pointer; font-size: 14px; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .typing { font-size: 12px; color: #6b7280; padding: 0 16px 8px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <h1>TechMart Electronics</h1>
+    <p>AI Multi-Agent Support Assistant</p>
+  </header>
+
+  <div class="messages" id="messages">
+    <div class="msg ai">Hi! I'm the TechMart support assistant. Ask me about billing, technical issues, products, or anything else.</div>
+  </div>
+  <div class="typing" id="typing" style="display:none;">Assistant is typing...</div>
+
+  <form id="chatForm">
+    <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off" required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  // If this page is opened directly from disk (file://) or from a dev
+  // server other than the backend, fall back to localhost:8000. If it's
+  // served BY the backend itself (the recommended way -- just open
+  // http://127.0.0.1:8000 in your browser), this resolves to the same
+  // origin automatically and everything just works with one command.
+  const API_BASE = (location.protocol === "http:" || location.protocol === "https:")
+    ? `${location.protocol}//${location.host}`
+    : "http://localhost:8000";
+  const sessionId = "session-" + Math.random().toString(36).slice(2, 10);
+
+  const messagesEl = document.getElementById("messages");
+  const formEl = document.getElementById("chatForm");
+  const inputEl = document.getElementById("messageInput");
+  const typingEl = document.getElementById("typing");
+
+  function addMessage(text, sender, meta) {
+    const div = document.createElement("div");
+    div.className = "msg " + (sender === "user" ? "user" : "ai");
+    div.textContent = text;
+    if (meta) {
+      const metaDiv = document.createElement("div");
+      metaDiv.className = "meta";
+      metaDiv.textContent = meta;
+      div.appendChild(document.createElement("br"));
+      div.appendChild(metaDiv);
+    }
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function checkBackend() {
+    try {
+      const res = await fetch(`${API_BASE}/api/health`);
+      if (!res.ok) throw new Error("bad status");
+    } catch (err) {
+      addMessage(
+        "⚠️ Can't reach the backend API. Make sure the server is running " +
+        "(uvicorn backend.main:app --reload) and that you opened this page " +
+        `at ${API_BASE} rather than via file://.`,
+        "ai"
+      );
+    }
+  }
+  checkBackend();
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = inputEl.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+    inputEl.value = "";
+    typingEl.style.display = "block";
+
+    try {
+      const res = await fetch(`${API_BASE}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, message }),
+      });
+      const data = await res.json();
+      typingEl.style.display = "none";
+
+      const meta = `Handled by: ${data.handled_by.join(", ")}${data.escalated ? " · Escalated" : ""}`;
+      addMessage(data.reply, "ai", meta);
+    } catch (err) {
+      typingEl.style.display = "none";
+      addMessage("Sorry, I couldn't reach the server. Is the backend running?", "ai");
+      console.error(err);
+    }
+  });
+</script>
+
+</body>
+</html>

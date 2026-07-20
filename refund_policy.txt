@@ -1,0 +1,13 @@
+TechMart Electronics - Billing and Refund Policy
+
+Refunds: If a product is defective or damaged on arrival, customers can request a refund within 7 days of delivery. Refunds are processed to the original payment method within 5-7 business days after the returned item passes inspection.
+
+Subscriptions and Premium Plans: TechMart Premium is billed monthly. If a payment is deducted but Premium features remain locked, this is usually a temporary sync delay of up to 30 minutes. If it persists beyond that, our technical team will manually re-sync the account after billing verification.
+
+Invoices: A digital invoice is emailed automatically after every purchase. Customers can also download invoices anytime from "My Orders" in their account dashboard.
+
+Overcharges: If you believe you were charged incorrectly, contact billing support with your order ID. Verified overcharges are refunded within 3 business days.
+
+Cancellations: Subscriptions can be cancelled anytime from Account Settings. Cancellation takes effect at the end of the current billing cycle; no partial refunds are issued for unused days.
+
+Payment Methods: We accept credit cards, debit cards, UPI, and net banking. All transactions are processed through PCI-DSS compliant payment gateways.

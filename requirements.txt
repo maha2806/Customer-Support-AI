@@ -1,0 +1,12 @@
+# No exact version pins on purpose, and NO compiled/native packages
+# (no numpy, no scikit-learn) — this project's RAG retriever is pure
+# Python (see backend/rag/retriever.py), so `pip install` here only
+# ever needs to fetch pure-Python or already-prebuilt wheels. This
+# avoids the "needs a C/Rust compiler" install failures entirely,
+# on any Python version (3.9 through 3.13+) and any OS.
+
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-dotenv>=1.0
+openai>=1.35

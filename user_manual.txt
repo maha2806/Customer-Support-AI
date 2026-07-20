@@ -1,0 +1,13 @@
+TechMart Electronics - Technical Support Guide
+
+Login Issues: If you cannot log in, first verify your email and password are correct. Use "Forgot Password" to receive a reset link valid for 30 minutes. Clearing your browser cache often resolves persistent login loops.
+
+Password Reset: Go to Account Settings > Security > Reset Password. You will receive a one-time verification code via email or SMS. Passwords must be at least 8 characters with one number and one symbol.
+
+Installation Problems: For the TechMart mobile app, ensure your device has at least 200MB free storage and is running a supported OS version (Android 9+ or iOS 14+). Reinstalling the app usually resolves failed installations.
+
+App Crashes and Errors: If the app crashes on launch, try force-closing it, clearing the app cache, and restarting your device. If the issue persists after updating to the latest version, contact technical support with your device model and app version.
+
+Premium Feature Locked After Payment: This is typically a sync delay. Force-close and reopen the app, or log out and log back in. If Premium remains locked after 30 minutes, this will be escalated to the Billing team to verify payment status.
+
+Software Updates: We recommend enabling automatic updates to receive the latest bug fixes and security patches.

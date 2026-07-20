@@ -1,0 +1,19 @@
+TechMart Electronics - Frequently Asked Questions
+
+Q: What are your customer support hours?
+A: Our support team is available Monday to Saturday, 9 AM to 9 PM IST. Email support is monitored 24/7 with replies within one business day.
+
+Q: How can I contact TechMart Electronics?
+A: You can reach us at support@techmart-electronics.example, call our helpline at 1800-123-4567, or use the live chat on our website.
+
+Q: Where are your stores located?
+A: TechMart Electronics has flagship stores in Mumbai, Delhi, Bangalore, and Ahmedabad, along with nationwide online delivery.
+
+Q: Do you offer international shipping?
+A: Currently we only ship within India. International shipping is planned for a future rollout.
+
+Q: How do I create an account?
+A: Click "Sign Up" on the top right of our website, enter your email and phone number, and verify via the OTP sent to you.
+
+Q: Is my personal data safe with TechMart?
+A: Yes. We use industry-standard encryption for all customer data and never sell personal information to third parties.
